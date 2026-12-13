@@ -1,0 +1,31 @@
+# Pakistan Law Helper - dependencies (pinned for Streamlit Community Cloud)
+# Install with: pip install -r requirements.txt
+
+# Use the CPU-only build of torch. The default Linux torch wheel bundles CUDA
+# libraries (several GB) which is far too big for the free Streamlit tier.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+
+# Embeddings (multilingual English + Urdu model, runs locally)
+sentence-transformers==6.3.0
+transformers==5.27.0
+
+# Vector database (loaded from the committed data/chroma_db folder)
+chromadb==1.5.9
+
+# Keyword search (BM25 part of the hybrid search)
+rank-bm25==0.2.2
+numpy==2.5.5
+
+# LLM providers (Gemini primary, Groq fallback)
+google-genai==3.9.0
+groq==1.7.0
+
+# Reads .env when running locally
+python-dotenv==1.2.4
+
+# Web app
+streamlit==1.68.0
+
+# Only needed to rebuild data from PDFs offline (utils/loader.py), not by the app
+pdfplumber==0.11.11

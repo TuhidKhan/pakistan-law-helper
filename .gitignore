@@ -1,0 +1,33 @@
+# ============================================================
+# .gitignore - Yeh files Git / GitHub par upload NAHI hongi
+# ============================================================
+
+# Secret API keys wali file (SABSE ZAROORI - isay kabhi online mat daalo)
+.env
+.streamlit/secrets.toml
+
+# Python ke temporary cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment folders
+venv/
+.venv/
+env/
+
+# Offline raw PDFs (29 MB) aur intermediate .txt dumps (3.6 MB) runtime par zaroori nahi hain.
+# App ko sirf data/clean_laws/chunks.json aur data/chroma_db/ chahiye.
+data/raw_laws/*.pdf
+!data/raw_laws/.gitkeep
+data/clean_laws/*.txt
+!data/clean_laws/.gitkeep
+!data/clean_laws/chunks.json
+
+# NOTE: data/chroma_db/ is intentionally NOT ignored. It must be committed so the
+# deployed app loads the ready-made vector DB instead of rebuilding embeddings.
+
+# OS aur editor ki faltu files
+.DS_Store
+Thumbs.db
+.vscode/
